@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATS Resume Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>ATS Resume Checker</h1>
+        <p class="subtitle">
+            Upload your resume and compare it against a job description
+        </p>
+
+        <form method="POST" action="/predict" enctype="multipart/form-data">
+
+            <div class="field">
+                <label>Resume (PDF)</label>
+                <input type="file" name="resume_pdf" accept=".pdf" required>
+            </div>
+
+            <div class="field">
+                <label>Job Description</label>
+                <textarea name="job_text" rows="9" placeholder="Paste the job description here..." required>{{ job_text or "" }}</textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Check ATS Score
+            </button>
+        </form>
+
+        {% if error %}
+            <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        {% if ats_score is not none %}
+            <div class="result-box">
+                <h2>ATS Result</h2>
+
+                <div class="score-wrapper">
+                    <span>ATS Score</span>
+                    <span class="score">{{ ats_score }}</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width: {{ ats_score * 100 }}%"></div>
+                </div>
+
+                <p class="verdict {{ verdict|lower|replace(' ', '-') }}">
+                    {{ verdict }}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
